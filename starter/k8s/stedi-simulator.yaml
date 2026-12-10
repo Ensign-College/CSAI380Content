@@ -6,13 +6,13 @@
 # stedi-web downloaded in or after October 2026. List your images with:
 #   gcloud artifacts docker images list us-east1-docker.pkg.dev/<project-id>/<your-netid>-stedi-images --include-tags
 #
-# Apply:  sed 's/<your-namespace>/<ns>/' k8s/stedi-simulator.yaml | kubectl apply -f -
-# Park:   kubectl scale deployment stedi-simulator --replicas=0 -n <your-namespace>
+# Apply:  sed 's/<practice-namespace>/<ns>/' k8s/stedi-simulator.yaml | kubectl apply -f -
+# Park:   kubectl scale deployment stedi-simulator --replicas=0 -n <practice-namespace>
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: stedi-simulator
-  namespace: <your-namespace>
+  namespace: <practice-namespace>
   labels:
     app: stedi-simulator
 spec:
@@ -41,7 +41,7 @@ spec:
               value: "0"
             # 4.4: uncomment and point at your Kafka broker and topic
             # - name: KAFKA_BROKER
-            #   value: "kafka.<your-namespace>.svc.cluster.local:9092"
+            #   value: "kafka.<practice-namespace>.svc.cluster.local:9092"
             # - name: KAFKA_STEDI_EVENTS_TOPIC
             #   value: "<your-topic>"
           ports:
@@ -64,7 +64,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: stedi-simulator
-  namespace: <your-namespace>
+  namespace: <practice-namespace>
 spec:
   selector:
     app: stedi-simulator

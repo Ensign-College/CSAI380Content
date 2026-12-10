@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: hello-app
-  namespace: <your-namespace>
+  namespace: <practice-namespace>
   labels:
     app: hello-app
 spec:
