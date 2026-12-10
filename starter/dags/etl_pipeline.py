@@ -10,7 +10,7 @@ from airflow.decorators import dag, task
 
 GCS_BUCKET = "<project-id>-<your-username>-raw-data"
 COUNTRY_CSV_OBJECT = "country-codes.csv"
-REDIS_CONN_HOST = "stedi-simulator.<your-namespace>.svc.cluster.local"  # k8s/stedi-simulator.yaml
+REDIS_CONN_HOST = "stedi-simulator.<practice-namespace>.svc.cluster.local"  # k8s/stedi-simulator.yaml
 MYSQL_CONN_ID = "csai380_mysql"  # define in Airflow Connections
 
 

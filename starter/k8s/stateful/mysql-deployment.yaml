@@ -1,12 +1,12 @@
 # Single-node MySQL — fine for this course, NOT production-grade (no HA/clustering).
 # Create the secret first (never commit passwords):
-#   kubectl create secret generic mysql-credentials -n <your-namespace> \
+#   kubectl create secret generic mysql-credentials -n <practice-namespace> \
 #     --from-literal=root-password='<choose-a-password>'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mysql
-  namespace: <your-namespace>
+  namespace: <practice-namespace>
   labels:
     app: mysql
 spec:

@@ -1,10 +1,10 @@
 # Logging consumer/sink: writes every event on the topic to its pod logs (4.4 Part Three).
-# Verify with: kubectl logs deploy/logging-consumer -n <your-namespace> -f
+# Verify with: kubectl logs deploy/logging-consumer -n <practice-namespace> -f
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: logging-consumer
-  namespace: <your-namespace>
+  namespace: <practice-namespace>
   labels:
     app: logging-consumer
 spec:
@@ -24,7 +24,7 @@ spec:
           command:
             - kafka-console-consumer.sh
             - --bootstrap-server
-            - kafka.<your-namespace>.svc.cluster.local:9092
+            - kafka.<practice-namespace>.svc.cluster.local:9092
             - --topic
             - practice-events
             - --group

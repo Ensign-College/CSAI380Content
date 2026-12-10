@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: busybox
-  namespace: <your-namespace>
+  namespace: <practice-namespace>
   labels:
     app: busybox
 spec:

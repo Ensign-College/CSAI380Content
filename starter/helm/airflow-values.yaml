@@ -1,6 +1,6 @@
 # Values for the apache-airflow/airflow Helm chart (Airflow 3).
 # This file is the source of truth for Airflow config — change it here, not in the UI.
-#   helm upgrade --install airflow apache-airflow/airflow -n <your-namespace> -f helm/airflow-values.yaml
+#   helm upgrade --install airflow apache-airflow/airflow -n <practice-namespace> -f helm/airflow-values.yaml
 # Resource requests are deliberately small to fit course-sandbox GCP quotas.
 
 executor: KubernetesExecutor
